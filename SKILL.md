@@ -76,7 +76,7 @@ metadata:
 
 ## 法条维护
 
-法条基线：2026-11-11 核对版（算法参数同步 2026-11-10）。算法仓库与官方规则页会变，须定期对照更新（算法看 github.com/xai-org/x-algorithm；规则与变现直读 help.x.com 的 Authenticity、Original Content Rewards、Creator Monetization Standards 三页）；法条过期时判决里要注明基线日期。法条页设有「刷新法条」按钮：用户点击即登记请求，你须回上述源头逐项核对，有变化更新法条、无变化确认最新，并回写刷新状态与核对时间到台子（页面可见）。
+法条基线：2026-12-09 核对版（算法参数同步 2026-12-07；仓库 HEAD c0101e4，2026-12-08）。更新参考：算法机制解读可参考 X 博主 Peter Mick 的逐版解读帖，与官方仓库原文冲突时以原文为准。算法仓库与官方规则页会变，须定期对照更新（算法看 github.com/xai-org/x-algorithm；规则与变现直读 help.x.com 的 Authenticity、Original Content Rewards、Creator Monetization Standards 三页）；法条过期时判决里要注明基线日期。法条页设有「刷新法条」按钮：用户点击即登记请求，你须回上述源头逐项核对，有变化更新法条、无变化确认最新，并回写刷新状态与核对时间到台子（页面可见）。
 
 ## 红线
 
