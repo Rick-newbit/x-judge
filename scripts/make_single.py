@@ -10,7 +10,6 @@ DOCS = [
     ("references/校准自测.md", "校准自测"),
     ("references/数据包解析手册.md", "数据包解析手册"),
     ("references/网页规格.md", "网页规格"),
-    ("references/空间规格.md", "空间规格"),
 ]
 FILES = [
     ("scripts/parse_archive.py", "python"),
