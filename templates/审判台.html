@@ -312,12 +312,12 @@ function renderHome(){var s=S(),done=s.must-s.mustLeft,r=s.must?done/s.must:1,ok
  $("#ringArc").setAttribute("stroke",ok?"var(--ok)":r>.5?"var(--warn)":"var(--must)");
  $("#ringPct").textContent=Math.round(r*100)+"%";
  var say=$("#say");say.className="say"+(ok?" good":"");
- say.innerHTML=ok?"<em>必删已清空</em>，可以去申请变现审核了":"还要删 <em class='num'>"+s.mustLeft+"</em> 条，才建议去申请变现";
+ say.innerHTML=ok?"<em>必删已清空</em>，账号没有已知的违规硬伤，也可以去申请变现了":"还要删 <em class='num'>"+s.mustLeft+"</em> 条，账号才算安全";
  var mins=Math.ceil(s.mustLeft*20/60);
- $("#sayMeta").textContent=ok?("建议删还剩 "+s.warnLeft+" 条，有空再看。"):("按每条约 20 秒估算，大约 "+(mins>=60?Math.floor(mins/60)+" 小时 "+(mins%60)+" 分钟":mins+" 分钟")+"，可以分几次做完。另有建议删 "+s.warnLeft+" 条。");
+ $("#sayMeta").textContent=ok?("建议删还剩 "+s.warnLeft+" 条，有空再看。"):("删完账号更不容易被限流、封号，也能去申请变现。按每条约 20 秒估算，大约 "+(mins>=60?Math.floor(mins/60)+" 小时 "+(mins%60)+" 分钟":mins+" 分钟")+"，可以分几次做完。另有建议删 "+s.warnLeft+" 条。");
  $("#goClean").style.display=s.mustLeft+s.warnLeft?"":"none";
  // 重大违规
- $("#alarm").innerHTML=s.severe.length?'<div class="alarm"><h3>⚠ 有 '+s.severe.length+' 类重大违规，会连累整个账号</h3><p>这类问题不只影响单条帖子：反复违规会让账号失去变现资格，严重类别可能直接限制账号。优先处理。</p>'+
+ $("#alarm").innerHTML=s.severe.length?'<div class="alarm"><h3>⚠ 有 '+s.severe.length+' 类重大违规，会连累整个账号</h3><p>这类问题不只影响单条帖子：X 按严重程度和违规史处罚，可能限流、锁号，严重的首次就可能永久封号；反复违规还会失去变现资格。优先处理。</p>'+
   s.severe.map(function(v,i){return'<button data-cat="'+esc(v.k)+'"'+(i>=3&&!cur.allSev?' hidden':'')+'><span class="dot d-must"></span><span class="nm">'+esc(v.k)+'<small>'+esc(v.why)+'</small></span><b class="num">'+v.n+' 条</b></button>'}).join("")+(s.severe.length>3&&!cur.allSev?'<button class="more" id="sevMore">还有 '+(s.severe.length-3)+' 类，展开</button>':"")+'</div>':"";
  var sm=$("#sevMore");if(sm)sm.onclick=function(){cur.allSev=1;renderHome()};
  $$("#alarm button[data-cat]").forEach(function(b){b.onclick=function(){openPosts({cat:b.dataset.cat,state:"todo"})}});
