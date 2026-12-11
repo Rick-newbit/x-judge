@@ -37,7 +37,7 @@ metadata:
 **做什么**：把下面法条全文读完。这是审判的唯一依据，后面每一步的判决都要能指回这里的条目。
 **完成标准**：你能说清四件事——①推荐算法的计分公式与主要权重；②Authenticity 政策里 Engagement Spam 与 Content Spam 的要件；③变现计划的资格门槛与不合格清单；④§2.7 判定边界的主要条目（改错字、口头禅、蹭流量、转帖、招揽分层、粉丝帖三级台阶、本人出价、科普豁免、可见性测试、邀请码、版本纠错后重审、成人内容、仇恨侮辱、评论邀请、广告与链接分享）。说不清就重读，不许带病进入步骤二。
 
-> 审判的唯一依据。基线：2026-12-09 核对版（算法部分）。算法部分取自 xai-org/x-algorithm 仓库（参数同步 2026-12-07，HEAD c0101e4）；规则与变现部分取自 X 官方帮助页（Authenticity、Original Content Rewards、Adult Content 三页分别于 2026-11-11、2026-11-11、2026-11-12 直读，Hateful Conduct 等其余为多源交叉核读）。本公开版已移除一切真实个案信息，全部判例均为虚构示例。
+> 审判的唯一依据。基线：2026-12-11 核对版（算法部分）。算法部分取自 xai-org/x-algorithm 仓库（参数同步 2026-12-10，HEAD 0045f531；核心互动权重与上一基线一致，变化两条：内容去重默认开启、软 NSFW 过滤默认关）；规则与变现部分取自 X 官方帮助页（Authenticity、Original Content Rewards、Adult Content 三页分别于 2026-11-11、2026-11-11、2026-11-12 直读，Hateful Conduct 等其余为多源交叉核读）。本公开版已移除一切真实个案信息，全部判例均为虚构示例。
 >
 > 证据等级：①一手代码（官方算法仓库原文/参数）②一手原页（官方帮助页直读）③交叉核读（多源逐字一致）④推断（须明说，且不得单独支撑「违规」档）。
 
@@ -141,7 +141,7 @@ For You 请求由 Home Mixer 编排、建立在 Candidate Pipeline 框架上，�
 - 时效：AgeFilter——超过 48 小时的帖出局；
 - 本人与关系：SelfTweetFilter（看帖人自己的帖）、AuthorSocialgraphFilter（被看帖人拉黑或静音的作者）、MutedKeywordFilter（静音关键词命中）；
 - 关注外严规：OONRetweetReplyFilter（未关注账号的转帖/回复、父帖缺失的回复）、OONNsfwSimclustersFilter（未关注且作者被标成人内容的 SimClusters 帖）；
-- 软成人：NonNsfwConsumerSoftNsfwFilter——被标 SoftNsfw（系统判定可能含性暗示内容）的帖，对未关注该作者、且不看这类内容的看帖人剔除（已启用；针对新用户的同类过滤未启用）；
+- 软成人：NonNsfwConsumerSoftNsfwFilter——被标 SoftNsfw（系统判定可能含性暗示内容）的帖，对未关注该作者、且不看这类内容的看帖人剔除（2026-12-10 参数同步起默认关闭：开关默认值 false，系默认值镜像，线上实际值可被配置覆盖；针对新用户的同类过滤未启用）；
 - 权限：IneligibleSubscriptionFilter（无权访问的订阅专属帖）；
 - 已消费：PreviouslySeenPostsFilter 及 Backup 版（已看过）、PreviouslyServedPostsFilter（已推过）；
 - 内容与话题：VideoFilter、TopicIdsFilter；
@@ -901,7 +901,7 @@ details.grp[open ]>summary .chev{transform:rotate(180deg)}
 <body>
 <div class="wrap">
 <h1><span class="sq"></span>X审判台 · @{{USERNAME}}</h1>
-<div class="sub">数据源：X 官方数据包（{{EXPORT_DATE}} 导出）· 法条基线 2026-12-09 · 本页由 X审判者（公开版）流程生成，单文件、打开不读数据包、不联网（点链接跳 X 除外）。</div>
+<div class="sub">数据源：X 官方数据包（{{EXPORT_DATE}} 导出）· 法条基线 2026-12-11 · 本页由 X审判者（公开版）流程生成，单文件、打开不读数据包、不联网（点链接跳 X 除外）。</div>
 <div class="stat">全量 <b>{{TOTAL}}</b> 条 · 异常 <b class="r">{{N_BAD}}</b> · 正常 <b class="n">{{N_GOOD}}</b></div>
 <div class="hint">用法：展开下面任一分组 → 点卡片「打开原帖 ↗」去 X 亲手删帖 → 回来勾上方框，归入「已删除区」。分组只有两类：主贴（含引用、转帖）与回复。</div>
 <div class="bar">
