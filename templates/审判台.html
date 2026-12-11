@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<title>X审判台</title>
+<style>
+:root{
+ --bg:#f6f3ee;--card:#fff;--soft:#f1ede6;--line:#e6e0d6;--ink:#1f1d1a;--mu:#6f6a62;--dim:#a39d93;
+ --must:#d8433b;--mustbg:#fdecea;--warn:#cf8a12;--warnbg:#fdf3e1;--ok:#2e9e6a;--okbg:#e6f5ed;
+ --rule:#d8433b;--money:#7a5af8;--moneybg:#f0ecfe;--accent:#1f1d1a;--onaccent:#fff;
+ --sh:0 1px 2px rgba(31,29,26,.04),0 4px 16px rgba(31,29,26,.05);
+ --r:18px;--navh:64px;
+ --f:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{
+ --bg:#151412;--card:#1e1d1a;--soft:#272522;--line:#33302b;--ink:#f1ede6;--mu:#a7a097;--dim:#6f6a62;
+ --must:#f06a5f;--mustbg:#3a201d;--warn:#f0b04a;--warnbg:#3a2e17;--ok:#4cc38a;--okbg:#17321f;
+ --rule:#f06a5f;--money:#a08bff;--moneybg:#2a2440;--accent:#f1ede6;--onaccent:#151412;--sh:none}}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.app{max-width:1200px;margin:0 auto;padding:0 16px calc(var(--navh) + 28px + env(safe-area-inset-bottom))}
+/* 导航：手机底栏，电脑左侧栏 */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:flex;max-width:560px;margin:0 auto}
+nav button{flex:1;height:var(--navh);border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--dim);cursor:pointer;font-size:12px;position:relative}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=true]{color:var(--ink);font-weight:600}
+nav .badge{position:absolute;top:8px;left:calc(50% + 6px);background:var(--must);color:#fff;font-size:10.5px;line-height:16px;min-width:16px;padding:0 4px;border-radius:99px;font-weight:700}
+@media(min-width:960px){
+ .app{padding-left:236px;padding-bottom:48px}
+ nav{top:0;bottom:0;right:auto;width:220px;border-top:0;border-right:1px solid var(--line);padding:24px 12px}
+ nav .in{flex-direction:column;gap:4px}
+ nav .brand{display:block!important}
+ nav button{flex:0 0 auto;height:46px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;border-radius:12px;font-size:15px}
+ nav button[aria-current=true]{background:var(--soft)}
+ nav .badge{position:static;margin-left:auto}
+}
+nav .brand{display:none;padding:4px 14px 22px;font-weight:800;font-size:20px;letter-spacing:.5px}
+nav .brand small{display:block;font-weight:400;font-size:12px;color:var(--mu);letter-spacing:0;margin-top:2px}
+/* 通用 */
+.page{display:none;padding-top:20px}.page.on{display:block}
+.top{display:flex;align-items:flex-end;gap:12px;margin:4px 0 18px}
+.top h1{margin:0;font-size:26px;line-height:1.25;letter-spacing:.3px}
+.top .sub{color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.ct{font-size:15px;font-weight:700;margin:0 0 4px}.cd{font-size:13px;color:var(--mu);margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}.w2{grid-column:span 2}}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px}
+.must{color:var(--must);background:var(--mustbg)}.warn{color:var(--warn);background:var(--warnbg)}.ok{color:var(--ok);background:var(--okbg)}.money{color:var(--money);background:var(--moneybg)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}
+.d-must{background:var(--must)}.d-warn{background:var(--warn)}.d-ok{background:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;border:0;background:var(--accent);color:var(--onaccent);font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.sec{background:var(--soft);color:var(--ink)}.btn.okb{background:var(--ok);color:#fff}
+.btn.sm{min-height:40px;font-size:14px;padding:0 14px;border-radius:12px}
+.link{background:none;border:0;color:var(--mu);text-decoration:underline;cursor:pointer;padding:6px}
+/* 体检 hero */
+.hero{display:grid;gap:18px;grid-template-columns:1fr;align-items:center}
+@media(min-width:720px){.hero{grid-template-columns:auto 1fr}}
+.ring{position:relative;width:148px;height:148px;margin:0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font-size:32px;line-height:1}.ring .c span{font-size:12px;color:var(--mu);margin-top:4px}
+.say{font-size:20px;font-weight:700;line-height:1.45;margin:0 0 8px}
+.say em{font-style:normal;color:var(--must)}.say.good em{color:var(--ok)}
+.meta{font-size:13px;color:var(--mu);margin:0 0 16px}
+.alarm{border-radius:var(--r);padding:16px 18px;background:var(--mustbg);color:var(--ink);border:1px solid color-mix(in srgb,var(--must) 30%,transparent);margin-bottom:14px}
+.alarm h3{margin:0 0 6px;font-size:16px;color:var(--must)}
+.alarm p{margin:0 0 10px;font-size:13.5px;color:var(--mu)}
+.alarm button{display:flex;width:100%;align-items:center;gap:10px;background:var(--card);border:0;border-radius:12px;padding:12px 14px;margin-top:8px;cursor:pointer;text-align:left}
+.alarm button b{margin-left:auto;white-space:nowrap}.alarm button span.nm{display:flex;flex-direction:column;line-height:1.35}.alarm button small{color:var(--mu);font-size:12px}
+.alarm .more{background:none;justify-content:center;color:var(--must);font-weight:600;padding:8px}
+/* 两轴 */
+.axis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ax{border-radius:14px;padding:14px;background:var(--soft)}
+.ax .k{font-size:12.5px;color:var(--mu)}.ax .v{font-size:28px;font-weight:800;line-height:1.2}
+.ax .s{font-size:12px;color:var(--mu)}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--soft);margin:14px 0 8px}
+.stack i{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mu)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+/* 横条 */
+.hb{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.6em;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 6px;border-radius:10px;cursor:pointer;text-align:left}
+.hb:hover{background:var(--soft)}
+.hb .t{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .tr{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--soft)}
+.hb .n{text-align:right;font-weight:700;font-size:14px}
+/* 对比 */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp div{background:var(--soft);border-radius:14px;padding:14px}
+.cmp b{font-size:26px;display:block;line-height:1.2}.cmp small{color:var(--mu);font-size:12px}
+/* 趋势 */
+.trend svg{width:100%;height:140px;display:block}
+.tl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:6px}
+.delta{font-weight:700}
+/* 热力 */
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.heat button{border:0;border-radius:12px;padding:10px;text-align:left;cursor:pointer;color:var(--ink)}
+.heat .m{font-size:11.5px;opacity:.75}.heat .v{font-size:18px;font-weight:800}
+/* 清理 */
+.prog{margin-bottom:16px}
+.prog .row{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-bottom:8px}
+.prog .bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:9px;padding:8px 16px;cursor:pointer;color:var(--mu);font-weight:600;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.focus{max-width:640px;margin:16px auto 0}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.fc .pos{font-size:13px;color:var(--mu);display:flex;justify-content:space-between;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fc .txt{font-size:18px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin:0 0 12px}
+.fc .when{font-size:13px;color:var(--mu);margin-bottom:14px}
+.why{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7;margin-bottom:16px}
+.why b{display:block;font-size:12.5px;color:var(--mu);font-weight:600;margin-bottom:2px}
+.acts{display:grid;gap:10px}
+.acts .btn{width:100%}
+.acts .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.done-all{text-align:center;padding:40px 16px}
+.done-all .big{font-size:52px}
+/* 列表行 */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.search{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;min-height:44px;outline:none}
+.search:focus{border-color:var(--ink)}
+.sels{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;margin:0 -16px;padding:0 16px}.sels::-webkit-scrollbar{display:none}
+@media(min-width:720px){.sels{flex:0 1 auto;margin:0;padding:0}}
+select.f{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;min-height:40px;font-size:14px;max-width:60vw}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--mu);min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cnt{font-size:12.5px;color:var(--mu);margin:2px 0 8px}
+.items{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.it{padding:14px 16px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;cursor:pointer}
+.it:first-child{border-top:0}
+.it .dot{margin-top:8px}
+.it .tx{font-size:14.5px;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it.open .tx{display:block}
+.it .mt{grid-column:2;font-size:12px;color:var(--mu);display:flex;flex-wrap:wrap;gap:4px 10px}
+.it .ex{grid-column:2;display:none;margin-top:8px}
+.it.open .ex{display:block}
+.it .ex .why{margin-bottom:10px}
+.it .ex .r{display:flex;gap:8px;flex-wrap:wrap}
+.grp{margin-bottom:10px}
+.grp>summary{list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp[open]>summary{border-radius:var(--r) var(--r) 0 0}
+.grp .gt{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grp .gm{font-size:12.5px;color:var(--mu)}
+.grp .gn{grid-row:1/3;grid-column:2;align-self:center;font-weight:800;font-size:20px}
+.grp .gb{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding:10px 16px 14px}
+.grow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.grow .gd{color:var(--mu);flex:1}
+.grow.dn{opacity:.45;text-decoration:line-through}
+.empty{text-align:center;color:var(--mu);padding:48px 0}
+/* 法条 */
+.law{max-width:760px;font-size:15px;line-height:1.85}
+.law h2{font-size:20px;margin:30px 0 8px}.law h3{font-size:16.5px;margin:22px 0 6px}
+.law table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}
+.law td,.law th{border:1px solid var(--line);padding:6px 8px;vertical-align:top}.law th{background:var(--soft)}
+.law blockquote{margin:8px 0;padding:8px 14px;border-left:3px solid var(--ink);background:var(--card);border-radius:0 10px 10px 0;color:var(--mu)}
+.law code{background:var(--soft);border-radius:4px;padding:0 4px;font-size:13px}
+.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:36px;line-height:1.9}
+#toast{position:fixed;left:50%;bottom:calc(var(--navh) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 8px 10px 16px;border-radius:14px;font-size:14px;display:flex;align-items:center;gap:6px;opacity:0;pointer-events:none;transition:.2s;z-index:40;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#toast button{background:none;border:0;color:var(--bg);font-weight:700;text-decoration:underline;padding:4px 8px;cursor:pointer}
+@media(min-width:960px){#toast{bottom:28px}}
+#loading{padding:80px 0;text-align:center;color:var(--mu)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<nav><div class="in">
+ <div class="brand">X 审判台<small id="navAcct"></small></div>
+ <button data-p="home" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h3l2-5 4 10 2-5h5"/></svg>体检</button>
+ <button data-p="clean"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>清理<span class="badge num" id="bClean"></span></button>
+ <button data-p="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14M5 12h14M5 18h9"/></svg>帖子</button>
+ <button data-p="law"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v16M6 8h12M4 14l2-6 2 6a2 2 0 01-4 0zM16 14l2-6 2 6a2 2 0 01-4 0z"/></svg>法条</button>
+</div></nav>
+<div class="app">
+<div id="loading">正在读取判决…</div>
+
+<section class="page" id="p-home">
+ <div class="top"><div><h1 id="hTitle">账号体检</h1><div class="sub" id="hSub"></div></div></div>
+ <div class="card" style="margin-bottom:14px"><div class="hero">
+  <div class="ring"><svg width="148" height="148" viewBox="0 0 148 148"><circle cx="74" cy="74" r="62" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="ringArc" cx="74" cy="74" r="62" fill="none" stroke="var(--ok)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 999"/></svg>
+   <div class="c"><b class="num" id="ringPct"></b><span>必删已清</span></div></div>
+  <div><p class="say" id="say"></p><p class="meta" id="sayMeta"></p>
+   <button class="btn" id="goClean">开始清理 →</button></div>
+ </div></div>
+ <div id="alarm"></div>
+ <div class="grid">
+  <div class="card"><p class="ct">卡在哪一关</p><p class="cd">同一条帖子可能两头都卡，分开算</p>
+   <div class="axis"><div class="ax"><div class="k">违反 X 规则</div><div class="v num" style="color:var(--rule)" id="axR"></div><div class="s" id="axRs"></div></div>
+   <div class="ax"><div class="k">变现审核不合格</div><div class="v num" style="color:var(--money)" id="axM"></div><div class="s" id="axMs"></div></div></div>
+   <div class="stack" id="vennBar"></div><div class="legend" id="vennLg"></div></div>
+  <div class="card"><p class="ct">主贴和回复，哪边更乱</p><p class="cd">必删条数 ÷ 该类帖子总数</p><div class="cmp" id="cmp"></div>
+   <p class="cd" style="margin:12px 0 0" id="cmpSay"></p></div>
+  <div class="card w2"><p class="ct">按法条看，犯得最多的是</p><p class="cd">只算还没处理的；点一行看对应帖子</p><div id="cats"></div>
+   <div class="legend"><span><i class="sw" style="background:var(--must)"></i>必删</span><span><i class="sw" style="background:var(--warn)"></i>建议删</span></div></div>
+  <div class="card w2 trend"><p class="ct">有没有在变好</p><p class="cd" id="trendSay"></p><div id="trendSvg"></div><div class="tl" id="trendAx"></div></div>
+  <div class="card"><p class="ct">哪个月最该回头清</p><p class="cd">颜色越深，那个月待删越多；点月份看帖子</p><div class="heat" id="heat"></div></div>
+  <div class="card"><p class="ct">这份判决有多可靠</p><p class="cd">按证据等级和验活结果，只算异常帖</p><div id="trust"></div></div>
+  <div class="card w2" id="algoCard"><p class="ct">算法提示（不算违规）</p><p class="cd">只影响曝光，不会被处罚</p><div id="algo"></div></div>
+ </div>
+ <div class="foot" id="foot"></div>
+</section>
+
+<section class="page" id="p-clean">
+ <div class="top"><div><h1>清理</h1><div class="sub">先必删，再建议删。删除要你本人在 X 上点。</div></div></div>
+ <div class="card prog"><div class="row"><span>必删进度</span><span class="num" id="cProg"></span></div><div class="bar"><i id="cBar"></i></div></div>
+ <div class="seg" id="cMode"><button data-m="one" aria-pressed="true">一条一条来</button><button data-m="grp">同样的一组清</button></div>
+ <div id="cOne" class="focus"></div>
+ <div id="cGrp" style="display:none;margin-top:16px"></div>
+</section>
+
+<section class="page" id="p-posts">
+ <div class="top"><div><h1>全部帖子</h1><div class="sub" id="pSub"></div></div></div>
+ <div class="chips" id="pState"></div>
+ <div class="toolbar"><input class="search" id="pQ" type="search" placeholder="搜正文、帖子 ID"><div class="sels">
+  <select class="f" id="pDisp"><option value="">全部处置</option><option value="2">必删</option><option value="1">建议删</option><option value="0">可留</option></select>
+  <select class="f" id="pCls"><option value="">主贴和回复</option><option>主贴</option><option>回复</option></select>
+  <select class="f" id="pCat"><option value="">全部法条</option></select>
+  <select class="f" id="pMon"><option value="">全部月份</option></select></div></div>
+ <p class="cnt" id="pCnt"></p><div class="items" id="pList"></div><div id="pMore" style="height:1px"></div>
+</section>
+
+<section class="page" id="p-law"><div class="top"><div><h1>法条</h1><div class="sub" id="lawSub"></div></div></div><article class="law" id="lawDoc"></article></section>
+</div>
+<div id="toast"><span id="tMsg"></span><button id="tUndo">撤销</button></div>
+
+<!-- 生成器写入：判决数据（gzip+base64，或 type=application/json 直放）与法条全文 -->
+<script id="xj-data" type="application/gzip-base64">__XJ_DATA__</script>
+<script id="xj-law" type="text/markdown">__XJ_LAW__</script>
+<script>
+(function(){"use strict";
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pct(a,b){return b?(a/b*100).toFixed(1)+"%":"0.0%"}
+var DN=["可留","建议删","必删"],DC=["ok","warn","must"];
+var D,P,M,KEY,ST={};  /* ST[id] = "d"已删 / "k"保留 */
+var cur={page:"home",mode:"one",skip:{},f:{state:"todo",q:"",disp:"",cls:"",cat:"",mon:""}};
+
+async function load(){var el=$("#xj-data"),raw=el.textContent.trim();
+ if(el.type==="application/json")return JSON.parse(raw);
+ if(!("DecompressionStream" in window))throw new Error("浏览器版本太旧，请用最新版 Chrome、Edge、Safari 或 Firefox 打开");
+ var bin=Uint8Array.from(atob(raw),function(c){return c.charCodeAt(0)});
+ return JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text())}
+
+/* 处置由两轴推出：规则违规或变现不合格＝必删；规则擦边＝建议删；其余可留 */
+function disp(p){return(p.x===2||p.m===1)?2:p.x===1?1:0}
+function st(p){return ST[p.i]||""}
+function todo(p){return !ST[p.i]}
+function url(p){return"https://x.com/"+encodeURIComponent(M.account||"i")+"/status/"+p.i}
+function when(p){return(p.d||"").replace("T"," ").slice(0,16)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+
+function init(d){D=d;M=d.meta||{};P=d.posts||[];
+ P.forEach(function(p){p.i=String(p.i);p.x=+p.x||0;p.m=+p.m||0;p.s=+p.s||0;p.dp=disp(p);p.mo=(p.d||"").slice(0,7)});
+ KEY="xjudge2:"+(M.account||"")+":"+(M.exportDate||"");
+ try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
+ $("#loading").remove();$("#navAcct").textContent="@"+(M.account||"");
+ document.title="X审判台 · @"+(M.account||"");
+ $("#hSub").textContent="@"+(M.account||"")+" · 数据包 "+(M.exportDate||"")+" 导出";
+ $("#foot").innerHTML="法条基线 "+esc(M.baseline||"不详")+(M.algoCommit?" · 算法 "+esc(M.algoCommit):"")+" · 时区 "+esc(M.tz||"")+" · 生成于 "+esc(M.generatedAt||"")+
+  "<br>处理进度只存在这台设备的浏览器里 <button class='link' id='bk'>备份</button><button class='link' id='rs'>恢复</button><input type='file' id='rsf' accept='.json' hidden>";
+ bindFoot();buildPostFilters();renderLaw();
+ $$("nav button").forEach(function(b){b.onclick=function(){go(b.dataset.p)}});
+ $("#goClean").onclick=function(){go("clean")};
+ $$("#cMode button").forEach(function(b){b.onclick=function(){cur.mode=b.dataset.m;$$("#cMode button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});renderClean()}});
+ go(location.hash.slice(1)||"home",true);
+}
+function go(p,first){if(!$("#p-"+p))p="home";cur.page=p;
+ $$("nav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.p===p)});
+ $$(".page").forEach(function(s){s.classList.toggle("on",s.id==="p-"+p)});
+ if(!first)history.replaceState(null,"","#"+p);
+ scrollTo(0,0);render()}
+function render(){badge();if(cur.page==="home")renderHome();if(cur.page==="clean")renderClean();if(cur.page==="posts")renderPosts()}
+function badge(){var n=P.filter(function(p){return p.dp===2&&todo(p)}).length;$("#bClean").textContent=n||"";$("#bClean").style.display=n?"":"none"}
+
+/* ---------- 统计 ---------- */
+function S(){var s={tot:P.length,must:0,mustDone:0,mustLeft:0,warnLeft:0,R:0,Rb:0,Mn:0,both:0,onlyR:0,onlyM:0,edge:0,
+  cls:{"主贴":{n:0,m:0},"回复":{n:0,m:0}},cat:{},wk:{},mon:{},ev:{},al:{},sev:{},rep:{}};
+ P.forEach(function(p){var t=todo(p),c=s.cls[p.c];if(c){c.n++;if(p.dp===2)c.m++}
+  if(p.dp===2){s.must++;if(t)s.mustLeft++;else if(ST[p.i]==="d")s.mustDone++}
+  if(p.dp===1&&t)s.warnLeft++;
+  if(t&&p.dp>0){
+   if(p.x===2)s.R++;if(p.x===1)s.edge++;if(p.m===1)s.Mn++;
+   if(p.x===2&&p.m===1)s.both++;else if(p.x===2)s.onlyR++;else if(p.m===1)s.onlyM++;
+   var k=(p.l?"§"+p.l+" ":"")+(p.k||"未归类"),o=s.cat[k]||(s.cat[k]={k:p.k||"未归类",n:0,a:0,b:0});o.n++;if(p.dp===2)o.a++;else o.b++;
+   var mo=s.mon[p.mo]||(s.mon[p.mo]=0);s.mon[p.mo]=mo+(p.dp===2?1:0);
+   if(p.e)s.ev[p.e]=(s.ev[p.e]||0)+1;
+   if(p.v)s.ev["验活："+p.v]=(s.ev["验活："+p.v]||0)+1;
+   if(p.al)s.al[p.al]=(s.al[p.al]||0)+1;
+   if(p.s)(s.sev[p.k]=s.sev[p.k]||[]).push(p);
+   if(p.x===2)(s.rep[p.k]=s.rep[p.k]||[]).push(p);
+  }
+  var w=wk(p.d);if(w){var o2=s.wk[w]||(s.wk[w]={n:0,m:0});o2.n++;if(p.dp===2)o2.m++}
+ });
+ var line=+M.repeatLine||3;
+ s.severe=Object.keys(s.sev).map(function(k){return{k:k,n:s.sev[k].length,why:"类别严重"}});
+ Object.keys(s.rep).forEach(function(k){if(s.rep[k].length>=line&&!s.sev[k])s.severe.push({k:k,n:s.rep[k].length,why:"反复违规（≥"+line+" 条）"})});
+ s.severe.sort(function(a,b){return b.n-a.n});return s}
+function wk(d){var t=new Date(d);if(isNaN(t))return"";t.setUTCDate(t.getUTCDate()-((t.getUTCDay()+6)%7));return t.toISOString().slice(0,10)}
+
+/* ---------- 体检 ---------- */
+function renderHome(){var s=S(),done=s.must-s.mustLeft,r=s.must?done/s.must:1,ok=s.mustLeft===0&&!s.severe.length;
+ $("#ringArc").setAttribute("stroke-dasharray",(2*Math.PI*62*r).toFixed(1)+" 999");$("#ringArc").style.display=r>0?"":"none";
+ $("#ringArc").setAttribute("stroke",ok?"var(--ok)":r>.5?"var(--warn)":"var(--must)");
+ $("#ringPct").textContent=Math.round(r*100)+"%";
+ var say=$("#say");say.className="say"+(ok?" good":"");
+ say.innerHTML=ok?"<em>必删已清空</em>，可以去申请变现审核了":"还要删 <em class='num'>"+s.mustLeft+"</em> 条，才建议去申请变现";
+ var mins=Math.ceil(s.mustLeft*20/60);
+ $("#sayMeta").textContent=ok?("建议删还剩 "+s.warnLeft+" 条，有空再看。"):("按每条约 20 秒估算，大约 "+(mins>=60?Math.floor(mins/60)+" 小时 "+(mins%60)+" 分钟":mins+" 分钟")+"，可以分几次做完。另有建议删 "+s.warnLeft+" 条。");
+ $("#goClean").style.display=s.mustLeft+s.warnLeft?"":"none";
+ // 重大违规
+ $("#alarm").innerHTML=s.severe.length?'<div class="alarm"><h3>⚠ 有 '+s.severe.length+' 类重大违规，会连累整个账号</h3><p>这类问题不只影响单条帖子：反复违规会让账号失去变现资格，严重类别可能直接限制账号。优先处理。</p>'+
+  s.severe.map(function(v,i){return'<button data-cat="'+esc(v.k)+'"'+(i>=3&&!cur.allSev?' hidden':'')+'><span class="dot d-must"></span><span class="nm">'+esc(v.k)+'<small>'+esc(v.why)+'</small></span><b class="num">'+v.n+' 条</b></button>'}).join("")+(s.severe.length>3&&!cur.allSev?'<button class="more" id="sevMore">还有 '+(s.severe.length-3)+' 类，展开</button>':"")+'</div>':"";
+ var sm=$("#sevMore");if(sm)sm.onclick=function(){cur.allSev=1;renderHome()};
+ $$("#alarm button[data-cat]").forEach(function(b){b.onclick=function(){openPosts({cat:b.dataset.cat,state:"todo"})}});
+ // 两轴
+ $("#axR").textContent=s.R;$("#axRs").textContent="另有擦边 "+s.edge+" 条";
+ $("#axM").textContent=s.Mn;$("#axMs").textContent="其中 "+s.onlyM+" 条只卡变现";
+ var tot=s.onlyR+s.both+s.onlyM||1;
+ $("#vennBar").innerHTML='<i style="width:'+(s.onlyR/tot*100)+'%;background:var(--rule)"></i><i style="width:'+(s.both/tot*100)+'%;background:linear-gradient(90deg,var(--rule),var(--money))"></i><i style="width:'+(s.onlyM/tot*100)+'%;background:var(--money)"></i>';
+ $("#vennLg").innerHTML='<span><i class="sw" style="background:var(--rule)"></i>只违规 '+s.onlyR+'</span><span><i class="sw" style="background:linear-gradient(90deg,var(--rule),var(--money))"></i>两头都卡 '+s.both+'</span><span><i class="sw" style="background:var(--money)"></i>只卡变现 '+s.onlyM+'</span>';
+ // 主贴回复
+ var a=s.cls["主贴"],b=s.cls["回复"],ra=a.n?a.m/a.n:0,rb=b.n?b.m/b.n:0;
+ $("#cmp").innerHTML='<div><small>主贴</small><b class="num">'+pct(a.m,a.n)+'</b><small class="num">'+a.m+' / '+a.n+'</small></div><div><small>回复</small><b class="num">'+pct(b.m,b.n)+'</b><small class="num">'+b.m+' / '+b.n+'</small></div>';
+ $("#cmpSay").textContent=Math.abs(ra-rb)<0.005?"两边差不多。":(ra>rb?"主贴":"回复")+"的问题比例更高，清理时可以先从这边下手。";
+ // 法条
+ var cs=Object.keys(s.cat).map(function(k){return Object.assign({label:k},s.cat[k])}).sort(function(x,y){return y.a-x.a||y.n-x.n}),mx=cs.length?Math.max.apply(null,cs.map(function(c){return c.n})):1;
+ $("#cats").innerHTML=cs.length?cs.map(function(c){return'<button class="hb" data-cat="'+esc(c.k)+'"><span class="t">'+esc(c.label)+'</span><span class="tr"><i style="width:'+(c.a/mx*100)+'%;background:var(--must)"></i><i style="width:'+(c.b/mx*100)+'%;background:var(--warn)"></i></span><span class="n num">'+c.n+'</span></button>'}).join(""):'<div class="empty">都处理完了</div>';
+ $$("#cats .hb").forEach(function(b){b.onclick=function(){openPosts({cat:b.dataset.cat,state:"todo"})}});
+ trend(s);
+ // 热力
+ var ms=Object.keys(s.mon).sort(),hm=Math.max.apply(null,ms.map(function(k){return s.mon[k]}).concat([1]));
+ $("#heat").innerHTML=ms.map(function(k){var v=s.mon[k],al=(0.06+v/hm*0.7).toFixed(2);return'<button data-mon="'+k+'" style="background:color-mix(in srgb,var(--must) '+Math.round(al*100)+'%,var(--card))"><div class="m">'+k.slice(2).replace("-","年")+'月</div><div class="v num">'+v+'</div></button>'}).join("");
+ $$("#heat button").forEach(function(b){b.onclick=function(){openPosts({mon:b.dataset.mon,state:"todo"})}});
+ // 可靠度
+ var ev=s.ev,ek=Object.keys(ev).sort(),em=Math.max.apply(null,ek.map(function(k){return ev[k]}).concat([1]));
+ $("#trust").innerHTML=ek.map(function(k){return'<div class="hb" style="cursor:default"><span class="t">'+esc(k)+'</span><span class="tr"><i style="width:'+(ev[k]/em*100)+'%;background:var(--ink);opacity:.55"></i></span><span class="n num">'+ev[k]+'</span></div>'}).join("")||'<div class="empty">无</div>';
+ var ak=Object.keys(s.al);$("#algoCard").style.display=ak.length?"":"none";
+ $("#algo").innerHTML=ak.map(function(k){return'<div class="hb" style="cursor:default;grid-template-columns:1fr 3em"><span class="t" style="white-space:normal">'+esc(k)+'</span><span class="n num">'+s.al[k]+'</span></div>'}).join("");
+}
+function trend(s){var ks=Object.keys(s.wk).sort().slice(-26);if(ks.length<2){$("#trendSvg").innerHTML="";$("#trendSay").textContent="数据不够画趋势";return}
+ var v=ks.map(function(k){var w=s.wk[k];return w.n?w.m/w.n:0}),mx=Math.max.apply(null,v)||1,W=600,H=140,pad=6;
+ var pts=v.map(function(y,i){return[(i/(v.length-1))*W,H-pad-(y/mx)*(H-pad*2)]});
+ var d="M"+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join("L");
+ $("#trendSvg").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path d="'+d+'L'+W+','+H+'L0,'+H+'Z" fill="var(--must)" opacity=".1"/><path d="'+d+'" fill="none" stroke="var(--must)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+ $("#trendAx").innerHTML="<span>"+ks[0]+"</span><span>每周必删率 · 近 "+ks.length+" 周</span><span>"+ks[ks.length-1]+"</span>";
+ function agg(a){var n=0,m=0;a.forEach(function(k){n+=s.wk[k].n;m+=s.wk[k].m});return[m,n]}
+ var r4=agg(ks.slice(-4)),p4=agg(ks.slice(-8,-4)),a=r4[1]?r4[0]/r4[1]*100:0,b=p4[1]?p4[0]/p4[1]*100:0,dlt=a-b;
+ $("#trendSay").innerHTML="最近 4 周必删率 "+a.toFixed(1)+"%（"+r4[0]+"/"+r4[1]+"），之前 4 周 "+b.toFixed(1)+"%（"+p4[0]+"/"+p4[1]+"）："+
+  (Math.abs(dlt)<0.5?"<span class='delta'>基本持平</span>":dlt<0?"<span class='delta' style='color:var(--ok)'>在变好，降了 "+(-dlt).toFixed(1)+" 个百分点</span>":"<span class='delta' style='color:var(--must)'>在变差，升了 "+dlt.toFixed(1)+" 个百分点</span>")}
+
+/* ---------- 清理 ---------- */
+function queue(){return P.filter(function(p){return p.dp>0&&todo(p)&&!cur.skip[p.i]}).sort(function(a,b){
+ return b.dp-a.dp||b.s-a.s||(b.x+b.m)-(a.x+a.m)||(b.d>a.d?1:-1)})}
+function renderClean(){var s=S(),done=s.must-s.mustLeft;
+ $("#cProg").textContent=done+" / "+s.must+"（"+pct(done,s.must)+"）";$("#cBar").style.width=(s.must?done/s.must*100:100)+"%";
+ $("#cOne").style.display=cur.mode==="one"?"":"none";$("#cGrp").style.display=cur.mode==="grp"?"":"none";
+ if(cur.mode==="one")renderOne();else renderGrp()}
+function tagsOf(p){return'<span class="pill '+DC[p.dp]+'"><span class="dot d-'+DC[p.dp]+'"></span>'+DN[p.dp]+'</span>'+
+ (p.x===2?'<span class="pill must">违反规则</span>':p.x===1?'<span class="pill warn">规则擦边</span>':"")+
+ (p.m===1?'<span class="pill money">变现不合格</span>':"")+(p.s?'<span class="pill must">重大</span>':"")+
+ (p.l||p.k?'<span class="pill" style="background:var(--soft);color:var(--mu)">'+(p.l?"§"+esc(p.l)+" ":"")+esc(p.k||"")+'</span>':"")}
+function whyOf(p){return'<div class="why"><b>为什么</b>'+esc(p.w||"未写理由")+(p.al?'<br><b style="margin-top:6px">算法提示</b>'+esc(p.al):"")+
+ '<br><b style="margin-top:6px">依据</b>证据 '+esc(p.e||"—")+' · 验活 '+esc(p.v||"—")+(p.n?' · '+esc(p.n):"")+'</div>'}
+var opened={};
+function renderOne(){var q=queue(),box=$("#cOne");
+ if(!q.length){var left=P.filter(function(p){return p.dp>0&&todo(p)}).length;
+  box.innerHTML='<div class="fc done-all"><div class="big">🎉</div><p class="say good"><em>'+(left?"这一轮看完了":"全部清理完毕")+'</em></p><p class="meta">'+(left?"还有 "+left+" 条你跳过了。":"可以回体检页看看结果。")+'</p>'+
+   (left?'<button class="btn sec" id="unskip">再看跳过的</button>':'<button class="btn" id="toHome">回体检页</button>')+'</div>';
+  var u=$("#unskip");if(u)u.onclick=function(){cur.skip={};renderOne()};var h=$("#toHome");if(h)h.onclick=function(){go("home")};return}
+ var p=q[0],o=opened[p.i];
+ box.innerHTML='<div class="fc"><div class="pos"><span>还剩 <b class="num">'+q.length+'</b> 条'+(q.filter(function(z){return z.dp===2}).length?'，其中必删 <b class="num">'+q.filter(function(z){return z.dp===2}).length+'</b>':'，都是建议删')+'</span><span>'+esc(p.c)+(p.to?" → "+esc(p.to):"")+'</span></div>'+
+  '<div class="tags">'+tagsOf(p)+'</div><p class="txt">'+esc(p.t)+'</p><div class="when num">'+when(p)+' · ♥ '+(p.f||0)+' · 转 '+(p.r||0)+'</div>'+whyOf(p)+
+  '<div class="acts">'+(o?'<button class="btn okb" id="aDone">✓ 删好了，下一条</button><a class="btn sec sm" href="'+url(p)+'" target="_blank" rel="noopener">再打开一次 ↗</a>'
+   :'<a class="btn" id="aOpen" href="'+url(p)+'" target="_blank" rel="noopener">打开这条，去 X 删掉 ↗</a>')+
+  '<div class="two"><button class="btn sec sm" id="aSkip">先跳过</button><button class="btn sec sm" id="aKeep">我决定保留</button></div></div></div>';
+ var a=$("#aOpen");if(a)a.onclick=function(){opened[p.i]=1;setTimeout(renderOne,250)};
+ var dn=$("#aDone");if(dn)dn.onclick=function(){mark(p,"d","已标为删除")};
+ $("#aSkip").onclick=function(){cur.skip[p.i]=1;renderOne()};
+ $("#aKeep").onclick=function(){mark(p,"k","已保留，不再提醒")}}
+function renderGrp(){var g={};P.forEach(function(p){if(p.u&&p.dp>0){(g[p.u]=g[p.u]||[]).push(p)}});
+ var arr=Object.keys(g).map(function(k){var a=g[k];return{id:k,ps:a,left:a.filter(todo).length,dp:Math.max.apply(null,a.map(function(p){return p.dp}))}})
+  .filter(function(x){return x.ps.length>=2}).sort(function(a,b){return(b.left>0)-(a.left>0)||b.dp-a.dp||b.left-a.left});
+ var box=$("#cGrp");if(!arr.length){box.innerHTML='<div class="empty">没有重复发的内容</div>';return}
+ box.innerHTML='<p class="cnt">同一句话发了很多次的，放在一起清。点开一组，逐条打开删掉。</p>'+arr.map(function(x){var p=x.ps[0];
+  return'<details class="grp" data-g="'+esc(x.id)+'"><summary><span class="gt">'+esc(p.t)+'</span><span class="gm"><span class="pill '+DC[x.dp]+'" style="padding:1px 8px">'+DN[x.dp]+'</span> '+esc(p.k||"")+' · 共 '+x.ps.length+' 条</span><span class="gn num">'+(x.left?x.left:"✓")+'</span></summary><div class="gb"></div></details>'}).join("");
+ $$("#cGrp details").forEach(function(d){d.addEventListener("toggle",function(){if(!d.open)return;var x=arr.find(function(a){return a.id===d.dataset.g});fillGrp(d,x)})})}
+function fillGrp(d,x){var b=$(".gb",d);
+ b.innerHTML=x.ps.sort(function(a,c){return c.d>a.d?1:-1}).map(function(p){var dn=!todo(p);return'<div class="grow'+(dn?" dn":"")+'" data-id="'+p.i+'"><span class="gd num">'+when(p)+' · '+esc(p.c)+'</span>'+
+  (dn?'<span class="pill ok">'+(ST[p.i]==="k"?"保留":"已删")+'</span>':'<a class="btn sec sm" href="'+url(p)+'" target="_blank" rel="noopener">打开 ↗</a><button class="btn sm" data-a="d">删好了</button>')+'</div>'}).join("")+
+  (x.ps.some(todo)?'<div style="margin-top:12px"><button class="btn sec sm" data-a="all">这一组都删好了</button></div>':"");
+ $$("[data-a=d]",b).forEach(function(btn){btn.onclick=function(){var p=P.find(function(z){return z.i===btn.closest(".grow").dataset.id});mark(p,"d","已标为删除",function(){fillGrp(d,x);headGrp(d,x)})}});
+ var all=$("[data-a=all]",b);if(all)all.onclick=function(){var t=x.ps.filter(todo);if(!confirm("把这一组剩下的 "+t.length+" 条都标为已在 X 删除？"))return;var prev=t.map(function(p){return p.i});t.forEach(function(p){ST[p.i]="d"});save();badge();fillGrp(d,x);headGrp(d,x);renderCleanHead();
+  toast("已标 "+prev.length+" 条",function(){prev.forEach(function(i){delete ST[i]});save();badge();fillGrp(d,x);headGrp(d,x);renderCleanHead()})}}
+function headGrp(d,x){$(".gn",d).textContent=x.ps.filter(todo).length||"✓"}
+function renderCleanHead(){var s=S(),done=s.must-s.mustLeft;$("#cProg").textContent=done+" / "+s.must+"（"+pct(done,s.must)+"）";$("#cBar").style.width=(s.must?done/s.must*100:100)+"%"}
+function mark(p,v,msg,after){ST[p.i]=v;save();badge();delete opened[p.i];
+ var redo=after||function(){render()};redo();if(!after)0;else renderCleanHead();
+ toast(msg,function(){delete ST[p.i];save();badge();redo();renderCleanHead()})}
+var tT;function toast(m,undo){var t=$("#toast");$("#tMsg").textContent=m;$("#tUndo").style.display=undo?"":"none";$("#tUndo").onclick=function(){undo();t.classList.remove("on")};
+ t.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("on")},4000)}
+
+/* ---------- 帖子 ---------- */
+function buildPostFilters(){var cats={},mons={};P.forEach(function(p){if(p.dp>0)cats[p.k||"未归类"]=(p.l?"§"+p.l+" ":"")+(p.k||"未归类");mons[p.mo]=1});
+ $("#pCat").insertAdjacentHTML("beforeend",Object.keys(cats).sort().map(function(k){return'<option value="'+esc(k)+'">'+esc(cats[k])+'</option>'}).join(""));
+ $("#pMon").insertAdjacentHTML("beforeend",Object.keys(mons).sort().reverse().map(function(k){return'<option>'+k+'</option>'}).join(""));
+ var t;$("#pQ").oninput=function(){clearTimeout(t);t=setTimeout(function(){cur.f.q=$("#pQ").value.trim();renderPosts()},180)};
+ [["pDisp","disp"],["pCls","cls"],["pCat","cat"],["pMon","mon"]].forEach(function(a){$("#"+a[0]).onchange=function(){cur.f[a[1]]=this.value;renderPosts()}})}
+function openPosts(o){cur.f=Object.assign({state:"todo",q:"",disp:"",cls:"",cat:"",mon:""},o);$("#pQ").value=cur.f.q;$("#pDisp").value=cur.f.disp;$("#pCls").value=cur.f.cls;$("#pCat").value=cur.f.cat;$("#pMon").value=cur.f.mon;go("posts")}
+var io;function renderPosts(){var f=cur.f,q=f.q.toLowerCase(),n={todo:0,d:0,k:0,all:P.length};
+ P.forEach(function(p){if(ST[p.i]==="d")n.d++;else if(ST[p.i]==="k")n.k++;else if(p.dp>0)n.todo++});
+ $("#pState").innerHTML=[["todo","待处理",n.todo],["d","已删除",n.d],["k","已保留",n.k],["all","全部",n.all]].map(function(a){return'<button class="chip" data-s="'+a[0]+'" aria-pressed="'+(f.state===a[0])+'">'+a[1]+' <span class="num">'+a[2]+'</span></button>'}).join("");
+ $$("#pState .chip").forEach(function(b){b.onclick=function(){f.state=b.dataset.s;renderPosts()}});
+ $("#pSub").textContent="共 "+P.length+" 条 · 必删 "+P.filter(function(p){return p.dp===2}).length+" · 建议删 "+P.filter(function(p){return p.dp===1}).length;
+ var rows=P.filter(function(p){var s=ST[p.i]||"";
+  if(f.state==="todo"&&(s||p.dp===0))return false;if(f.state==="d"&&s!=="d")return false;if(f.state==="k"&&s!=="k")return false;
+  if(f.disp!==""&&p.dp!==+f.disp)return false;if(f.cls&&p.c!==f.cls)return false;if(f.cat&&(p.k||"未归类")!==f.cat)return false;if(f.mon&&p.mo!==f.mon)return false;
+  if(q&&!((p.t||"").toLowerCase().includes(q)||p.i.includes(q)))return false;return true})
+  .sort(function(a,b){return f.state==="todo"?(b.dp-a.dp||b.s-a.s||(b.d>a.d?1:-1)):(b.d>a.d?1:-1)});
+ $("#pCnt").textContent=rows.length+" 条"+(f.state==="todo"?" · 从最该删的排起":"");
+ var list=$("#pList"),i=0,N=60;list.innerHTML=rows.length?"":'<div class="empty">这里是空的</div>';
+ function page(){list.insertAdjacentHTML("beforeend",rows.slice(i,i+N).map(rowHTML).join(""));i+=N}
+ if(rows.length)page();if(io)io.disconnect();
+ if("IntersectionObserver" in window){io=new IntersectionObserver(function(e){if(e[0].isIntersecting&&i<rows.length)page()},{rootMargin:"600px"});io.observe($("#pMore"))}else while(i<rows.length)page();
+ if(/^\d{8,}$/.test(f.q)){var el=$('.it[data-id="'+f.q+'"]');if(el)el.classList.add("open")}}
+function rowHTML(p){var s=ST[p.i];return'<div class="it" data-id="'+p.i+'"><span class="dot d-'+DC[p.dp]+'"></span><div class="tx">'+esc(p.t)+'</div>'+
+ '<div class="mt num"><span>'+DN[p.dp]+'</span><span>'+when(p)+'</span><span>'+esc(p.c)+'</span>'+(p.k&&p.dp?'<span>'+esc(p.k)+'</span>':"")+(s?'<span style="color:var(--ok)">'+(s==="d"?"已删":"已保留")+'</span>':"")+(p.n?'<span>'+esc(p.n)+'</span>':"")+'</div>'+
+ '<div class="ex"><div class="tags">'+tagsOf(p)+'</div>'+(p.dp?whyOf(p):"")+'<div class="r"><a class="btn sec sm" href="'+url(p)+'" target="_blank" rel="noopener">在 X 打开 ↗</a>'+
+ (s?'<button class="btn sec sm" data-a="undo">放回待处理</button>':(p.dp||p.n?'<button class="btn sm" data-a="d">已在 X 删除</button>':"")+(p.dp?'<button class="btn sec sm" data-a="k">保留</button>':""))+'</div></div></div>'}
+document.addEventListener("click",function(e){var it=e.target.closest(".it");if(!it||!$("#pList").contains(it))return;
+ var a=e.target.closest("[data-a]");var p=P.find(function(z){return z.i===it.dataset.id});
+ if(a){e.preventDefault();var v=a.dataset.a,prev=ST[p.i];if(v==="undo")delete ST[p.i];else ST[p.i]=v;save();badge();
+  toast(v==="undo"?"已放回":v==="d"?"已标为删除":"已保留",function(){if(prev)ST[p.i]=prev;else delete ST[p.i];save();badge();renderPosts()});renderPosts();return}
+ if(e.target.closest("a"))return;it.classList.toggle("open")});
+
+/* ---------- 法条 ---------- */
+function md(src){var L=src.replace(/\r/g,"").split("\n"),o=[],i=0;
+ function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>")}
+ while(i<L.length){var l=L[i];
+  if(/^#{1,2} /.test(l)){o.push("<h2>"+inl(l.replace(/^#+ /,""))+"</h2>");i++;continue}
+  if(/^#{3,} /.test(l)){o.push("<h3>"+inl(l.replace(/^#+ /,""))+"</h3>");i++;continue}
+  if(/^\|/.test(l)){var t=[];while(i<L.length&&/^\|/.test(L[i]))t.push(L[i++]);o.push("<table>"+t.filter(function(r){return!/^\|[\s:|-]+\|$/.test(r)}).map(function(r,j){return"<tr>"+r.replace(/^\||\|$/g,"").split("|").map(function(x){return(j?"<td>":"<th>")+inl(x.trim())+(j?"</td>":"</th>")}).join("")+"</tr>"}).join("")+"</table>");continue}
+  if(/^> /.test(l)){var q=[];while(i<L.length&&/^> /.test(L[i]))q.push(inl(L[i++].slice(2)));o.push("<blockquote>"+q.join("<br>")+"</blockquote>");continue}
+  if(/^\s*[-*] /.test(l)){var u=[];while(i<L.length&&/^\s*[-*] /.test(L[i]))u.push("<li>"+inl(L[i++].replace(/^\s*[-*] /,""))+"</li>");o.push("<ul>"+u.join("")+"</ul>");continue}
+  if(/^\s*\d+\. /.test(l)){var n=[];while(i<L.length&&/^\s*\d+\. /.test(L[i]))n.push("<li>"+inl(L[i++].replace(/^\s*\d+\. /,""))+"</li>");o.push("<ol>"+n.join("")+"</ol>");continue}
+  if(!l.trim()||/^---+$/.test(l.trim())){i++;continue}o.push("<p>"+inl(l)+"</p>");i++}return o.join("")}
+function renderLaw(){var s=$("#xj-law").textContent.replace(/<\\\//g,"</");$("#lawSub").textContent="基线 "+(M.baseline||"不详")+(M.algoCommit?" · "+M.algoCommit:"");
+ $("#lawDoc").innerHTML=(s.trim()&&s.indexOf("__XJ_"+"LAW__")<0)?md(s):'<div class="empty">本页未附法条</div>'}
+
+/* ---------- 备份 ---------- */
+function bindFoot(){$("#bk").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({key:KEY,st:ST})],{type:"application/json"}));a.download="审判台进度-"+(M.account||"")+".json";a.click()};
+ $("#rs").onclick=function(){$("#rsf").click()};
+ $("#rsf").onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);Object.assign(ST,o.st||{});save();render();toast("已恢复 "+Object.keys(o.st||{}).length+" 条记录")}).catch(function(){toast("这个文件读不出来")})}}
+
+load().then(init).catch(function(e){$("#loading").textContent="打不开："+e.message});
+})();
+</script></body></html>
